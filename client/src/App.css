@@ -1,0 +1,30 @@
+/* The chat card: white, centered, with rounded corners and a soft shadow */
+.app { max-width: 600px; margin: 20px auto; padding: 16px; display: flex; flex-direction: column; height: calc(100vh - 40px); box-sizing: border-box; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+/* The title: gradient colored text, centered */
+h1 { margin: 0 0 8px; text-align: center; background: linear-gradient(90deg, #6366f1, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* The message list: fills the space, scrolls when long, and has a soft background */
+.messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f5f3ff; border-radius: 14px; }
+/* Shared style for every message bubble */
+.bubble { padding: 10px 14px; border-radius: 16px; max-width: 80%; white-space: pre-wrap; line-height: 1.4; }
+/* Your messages: purple-to-pink gradient, on the right */
+.bubble.user { background: linear-gradient(135deg, #6366f1, #ec4899); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+/* AI messages: white with a colored left edge, on the left */
+.bubble.ai { background: white; color: #1f2937; align-self: flex-start; border-left: 4px solid #22c55e; border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1); }
+/* The input row: text box and button side by side, with space above */
+form { display: flex; gap: 8px; margin-top: 12px; }
+/* The text box: takes the remaining width, with rounded corners */
+input { flex: 1; padding: 12px 16px; font-size: 16px; border: 2px solid #c4b5fd; border-radius: 999px; outline: none; }
+/* The text box when you click in it: the border turns pink */
+input:focus { border-color: #ec4899; }
+/* The Send button: gradient, rounded, white text */
+button { padding: 12px 22px; font-size: 16px; font-weight: 600; color: white; border: none; border-radius: 999px; cursor: pointer; background: linear-gradient(135deg, #6366f1, #ec4899); }
+/* The Send button while waiting for the AI: faded */
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Keep the chat card above the floating circles */
+.app { position: relative; z-index: 1; }
+
+/* Animation 3: new bubbles grow in and slide up */
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Use the pop animation on every message bubble */
+.bubble { animation: pop 0.3s ease; }
